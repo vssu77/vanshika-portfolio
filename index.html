@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vanshika Singh | Content Creator Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS STYLES FOR CLEAN DESIGN --- */
+        :root {
+            --primary-color: #ff4d4d; /* Bright Accent */
+            --secondary-color: #1a1a1a; /* Dark Text/Background */
+            --text-color: #333;
+            --bg-color: #ffffff;
+            --light-bg: #f5f5f5;
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Reusable Section Styling */
+        section {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        /* --- Header/Navigation Bar --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background-color: var(--bg-color);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .navbar li {
+            margin-left: 30px;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .navbar a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-color: var(--light-bg);
+        }
+
+        .hero-content h1 {
+            font-size: 3.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .hero-content h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero-content h2 {
+            font-size: 1.6rem;
+            color: var(--text-color);
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: background-color 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            background-color: #e60000;
+        }
+
+        /* --- About Section --- */
+        #about {
+            background-color: var(--bg-color);
+        }
+        
+        .about-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: space-between;
+        }
+
+        .about-text, .about-info {
+            flex-basis: 48%; /* Adjusting for two columns */
+        }
+        
+        .about-info p {
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        /* --- Work Section --- */
+        #work {
+            background-color: var(--light-bg);
+            text-align: center;
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+            text-align: left;
+        }
+
+        .work-card {
+            background-color: var(--bg-color);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            transition: transform 0.3s ease;
+        }
+
+        .work-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .work-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .work-card p {
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .btn-work {
+            display: inline-block;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 5px 15px;
+            border: 1px solid var(--primary-color);
+            border-radius: 4px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .btn-work:hover {
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+        }
+
+
+        /* --- Contact Section --- */
+        #contact {
+            text-align: center;
+            background-color: var(--bg-color);
+        }
+
+        .contact-details {
+            margin-top: 40px;
+        }
+        
+        .contact-details p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .contact-details a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .contact-details a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* --- Footer --- */
+        .footer {
+            text-align: center;
+            padding: 25px 5%;
+            background-color: var(--secondary-color);
+            color: var(--light-bg);
+            font-size: 0.9rem;
+        }
+
+        /* --- Media Queries for Mobile Responsiveness --- */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                padding-top: 10px;
+                padding-bottom: 10px;
+            }
+            .navbar ul {
+                padding: 10px 0 0 0;
+            }
+            .navbar li {
+                margin: 0 10px;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .hero-content h2 {
+                font-size: 1.2rem;
+            }
+
+            .about-container {
+                flex-direction: column;
+            }
+            .about-text, .about-info {
+                flex-basis: 100%;
+            }
+            
+            section {
+                padding: 50px 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">Vanshika <span style="font-size: 0.8rem; font-weight: 400; color: var(--text-color);">| Content Creator</span></div>
+        <nav class="navbar">
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#contact" class="btn-primary" style="padding: 5px 15px;">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Hello, I'm <span>Vanshika Singh</span></h1>
+            <h2>A Passionate Digital Content Creator</h2>
+            <p>Crafting compelling visual stories that captivate and engage audiences across social platforms.</p>
+            <a href="#work" class="btn-primary">View My Latest Work 🎬</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <p>I specialize in creating authentic, high-quality content ranging from lifestyle reels to informational campus updates. My goal is to use digital media to connect, inform, and inspire.</p>
+                <p>I handle the entire content lifecycle: conceptualization, scripting, shooting, editing, and strategic posting.</p>
+            </div>
+            <div class="about-info">
+                <h3>Key Information</h3>
+                <p><strong>Name:</strong> Vanshika Singh</p>
+                <p><strong>Role:</strong> Content Creator</p>
+                <p><strong>College:</strong> Quantum University</p>
+                <p><strong>Email:</strong> <a href="mailto:singhvanshika537@gmail.com">singhvanshika537@gmail.com</a></p>
+                <p><strong>Instagram:</strong> <a href="https://www.instagram.com/vanshikaa_singh3" target="_blank">@vanshikaa_singh3</a></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="work">
+        <h2>My Content Portfolio</h2>
+        <div class="work-grid">
+            <div class="work-card">
+                <h4>My Instagram Handle</h4>
+                <p>Creative reels, trending audio content, lifestyle updates, and visual storytelling on my personal platform.</p>
+                <a href="https://www.instagram.com/vanshikaa_singh3" target="_blank" class="btn-work">View @vanshikaa_singh3</a>
+            </div>
+            
+            <div class="work-card">
+                <h4>Quantum University Content (Official)</h4>
+                <p>Managed and contributed to the official social media channels, producing promotional and educational campus content.</p>
+                <a href="https://www.instagram.com/quantumuniversity?igsh=MTY5NnFsOTFjbDN0YQ==" target="_blank" class="btn-work">View College Work</a>
+            </div>
+            
+            <div class="work-card">
+                <h4>Top Performing Reel (Lifestyle)</h4>
+                <p>This reel demonstrates my skill in editing, visual pacing, and using trending formats to maximize reach.</p>
+                <a href="https://www.instagram.com/reel/DP1FzC8CX6G/?igsh=dzU3bjFkeGhobTVr" target="_blank" class="btn-work">View Top Reel</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Let's Collaborate</h2>
+        <p>Looking for a creative mind to elevate your brand's digital presence? I'm ready for new projects and opportunities.</p>
+        
+        <div class="contact-details">
+            <p>
+                **Email me at:** <a href="mailto:singhvanshika537@gmail.com">singhvanshika537@gmail.com</a>
+            </p>
+            <p>
+                **Connect on Instagram:** <a href="https://www.instagram.com/vanshikaa_singh3" target="_blank">@vanshikaa_singh3</a>
+            </p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2024 Vanshika Singh. Content Creator Portfolio. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
